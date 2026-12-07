@@ -1,15 +1,30 @@
 
-# Primeiro programa do projeto Commercial Data AI Assistant
+import pandas as pd
 
-vendas = [
-    {"produto": "Produto A", "valor": 1500},
-    {"produto": "Produto B", "valor": 2300},
-    {"produto": "Produto C", "valor": 1800},
-]
+# Carregar dados comerciais
+df = pd.read_csv("data/vendas.csv", parse_dates=["data"])
 
-total = sum(venda["valor"] for venda in vendas)
-media = total / len(vendas)
+# Verificar a estrutura dos dados
+print("PRIMEIRAS LINHAS")
+print(df.head())
 
-print("RELATÓRIO COMERCIAL")
+print("\nTIPOS DE DADOS")
+print(df.dtypes)
+
+# Calcular indicadores
+total = df["valor"].sum()
+media = df["valor"].mean()
+
+print("\nINDICADORES COMERCIAIS")
 print(f"Total de vendas: R$ {total:,.2f}")
 print(f"Venda média: R$ {media:,.2f}")
+
+# Agrupar vendas por região
+vendas_regiao = (
+    df.groupby("regiao")["valor"]
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print("\nVENDAS POR REGIÃO")
+print(vendas_regiao)
